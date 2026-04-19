@@ -1,0 +1,228 @@
+---
+const faqs = [
+    {
+        question: "How does HomeDaze verify listings?",
+        answer: "Every property listing goes through a multi-step verification process. Our team verifies ownership documents, conducts virtual/physical inspections, and cross-checks photos to ensure accuracy. Verified listings display a green badge.",
+    },
+    {
+        question: "Is the roommate matching really accurate?",
+        answer: "Our AI-powered matching considers 40+ lifestyle and preference factors including budget, work schedule, cleanliness habits, and social preferences. Most users report 85%+ satisfaction with their matched roommates.",
+    },
+    {
+        question: "Can I list my property for free?",
+        answer: "Yes! Basic property listings are completely free. Premium listing features like priority placement, featured badges, and advanced analytics are available through our subscription plans.",
+    },
+    {
+        question: "How do I contact a property owner or roommate?",
+        answer: "Free users can send 5 connection requests per month. Pro and Premium subscribers get unlimited connections with direct messaging, plus the ability to share contact details securely within the platform.",
+    },
+    {
+        question: "What cities do you operate in?",
+        answer: "We currently operate in 150+ cities across India, with major presence in Mumbai, Bangalore, Delhi NCR, Hyderabad, Pune, and Chennai. We're constantly expanding to new locations.",
+    },
+    {
+        question: "How do subscription payments work?",
+        answer: "We accept all major payment methods including credit/debit cards, UPI, and net banking. Subscriptions auto-renew monthly/yearly, but you can cancel anytime from your account settings.",
+    },
+];
+---
+
+<section class="section faq-section">
+    <div class="container">
+        <div class="faq-grid">
+            <div class="faq-header" data-animate="fade-right">
+                <span class="section-eyebrow">FAQs</span>
+                <h2 class="section-title">
+                    Got <em class="text-coral">Questions?</em>
+                </h2>
+                <p class="section-subtitle">
+                    Find answers to commonly asked questions about HomeDaze, our
+                    features, and how we can help you find your perfect home.
+                </p>
+                <a href="/contact" class="btn btn-secondary">
+                    Contact Support
+                    <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="faq-list" data-animate="fade-left">
+                {
+                    faqs.map((faq, index) => (
+                        <details class="faq-item">
+                            <summary class="faq-question">
+                                <span class="question-text">
+                                    {faq.question}
+                                </span>
+                                <span class="question-icon">
+                                    <svg
+                                        width="20"
+                                        height="20"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                    >
+                                        <line x1="12" y1="5" x2="12" y2="19" />
+                                        <line x1="5" y1="12" x2="19" y2="12" />
+                                    </svg>
+                                </span>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>{faq.answer}</p>
+                            </div>
+                        </details>
+                    ))
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .faq-section {
+        background: var(--bg-primary);
+    }
+
+    .faq-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 80px;
+        align-items: flex-start;
+    }
+
+    /* Header */
+    .faq-header {
+        position: sticky;
+        top: 120px;
+    }
+
+    .section-eyebrow {
+        display: inline-block;
+        font-size: var(--text-sm);
+        font-weight: 600;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 16px;
+    }
+
+    .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4vw, var(--text-4xl));
+        font-style: italic;
+        color: var(--text-primary);
+        margin-bottom: 16px;
+        line-height: 1.1;
+    }
+
+    .section-subtitle {
+        font-size: var(--text-base);
+        color: var(--text-secondary);
+        line-height: 1.7;
+        margin-bottom: 32px;
+    }
+
+    /* FAQ List */
+    .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .faq-item {
+        background: var(--glass-bg);
+        backdrop-filter: var(--glass-blur);
+        -webkit-backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        transition: all 0.3s var(--ease-out);
+    }
+
+    .faq-item:hover {
+        border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .faq-item[open] {
+        border-color: var(--accent);
+        box-shadow: 0 0 30px var(--color-coral-glow);
+    }
+
+    .faq-question {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 24px;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .faq-question::-webkit-details-marker {
+        display: none;
+    }
+
+    .question-text {
+        font-family: var(--font-body);
+        font-size: var(--text-base);
+        font-weight: 600;
+        color: var(--text-primary);
+        padding-right: 16px;
+    }
+
+    .question-icon {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-elevated);
+        border-radius: 50%;
+        color: var(--text-secondary);
+        transition: all 0.3s var(--ease-out);
+        flex-shrink: 0;
+    }
+
+    .faq-item[open] .question-icon {
+        background: var(--accent);
+        color: var(--text-inverse);
+        transform: rotate(45deg);
+    }
+
+    .faq-answer {
+        padding: 0 24px 20px;
+    }
+
+    .faq-answer p {
+        font-size: var(--text-sm);
+        color: var(--text-secondary);
+        line-height: 1.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .faq-grid {
+            grid-template-columns: 1fr;
+            gap: 48px;
+        }
+
+        .faq-header {
+            position: relative;
+            top: 0;
+            text-align: center;
+        }
+
+        .faq-header .btn {
+            display: inline-flex;
+        }
+    }
+</style>
